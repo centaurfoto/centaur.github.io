@@ -244,9 +244,13 @@
             });
         });
     </script>
-<section id="centaur-measurement" class="measurement" aria-labelledby="centaur-measurement-title" hidden>
-<h2 id="centaur-measurement-title">Hirdetésmérés</h2>
-<p>A hozzájárulásoddal a Google Ads méri, hogy a kampányoldalról indulva rákattintasz-e a telefon- vagy e-mail-linkre a kampányoldalon, a Centaur főoldalán vagy a Kapcsolat oldalon. Ehhez mérési sütiket és a hirdetés kattintási azonosítóját használhatja. Az e-mailed tartalmát vagy a hívás adatait nem küldjük el. <a href="https://policies.google.com/technologies/partner-sites?hl=hu">A Google adatkezelése</a></p>
-<div class="measurement-actions"><button type="button" id="centaur-measurement-reject">Nem kérem</button><button type="button" id="centaur-measurement-accept">Engedélyezem</button></div>
-</section><script src="/centaur-ads-contact.js" defer></script></body>
+<section id="centaur-measurement" class="measurement" aria-labelledby="centaur-measurement-title" style="max-height:calc(100dvh - 2rem);overflow:auto" hidden>
+<h2 id="centaur-measurement-title">Mérési beállítások</h2>
+<p>A két mérés külön választható. A döntésedet itt bármikor módosíthatod. <a href="https://policies.google.com/technologies/partner-sites?hl=hu">A Google adatkezelése</a></p>
+<div style="display:grid;gap:.45rem;margin:0 0 .85rem;font-size:.875rem">
+<label><input type="checkbox" id="centaur-measurement-analytics"> <strong>Látogatottság (Google Analytics):</strong> oldalmegtekintések és forgalmi források a főoldalon, a fotózás kampányoldalán és a Kapcsolat oldalon.</label>
+<label><input type="checkbox" id="centaur-measurement-ads"> <strong>Hirdetésmérés (Google Ads):</strong> a kampányoldalról induló telefon- és e-mail-kattintások. Az üzenet vagy a hívás tartalmát nem mérjük.</label>
+</div>
+<div class="measurement-actions"><button type="button" id="centaur-measurement-reject">Mindkettőt elutasítom</button><button type="button" id="centaur-measurement-accept">Beállítások mentése</button></div>
+</section><script src="/centaur-ads-contact.js?v=ga4-20261219" defer></script></body>
 </html>

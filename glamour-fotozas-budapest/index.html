@@ -80,14 +80,18 @@ footer{color:var(--soft);padding:2.1rem 0;font-size:.875rem}.foot{display:flex;j
 <a class="btn" href="mailto:centaurfoto@gmail.com?subject=Budapesti%20boudoir%20%C3%A9s%20glamour%20fot%C3%B3z%C3%A1s%20%E2%80%93%20id%C5%91pontk%C3%A9r%C3%A9s">Időpontkérés e-mailben</a></section>
 </main>
 <footer><div class="wrap foot"><span>© 2026 Centaur Photography</span><a href="https://centaur.hu/">Centaur főoldal</a><a href="https://centaur.hu/aszf.html">Általános szerződési feltételek</a><button type="button" class="measurement-link" id="centaur-measurement-settings" aria-controls="centaur-measurement" aria-expanded="false">Mérési beállítások</button></div></footer>
-<section id="centaur-measurement" class="measurement wrap" aria-labelledby="centaur-measurement-title" hidden>
-<h2 id="centaur-measurement-title">Hirdetésmérés</h2>
-<p>A hozzájárulásoddal a Google Ads méri, hogy a kampányoldalról indulva rákattintasz-e a telefon- vagy e-mail-linkre a kampányoldalon, a Centaur főoldalán vagy a Kapcsolat oldalon. Ehhez mérési sütiket és a hirdetés kattintási azonosítóját használhatja. Az e-mailed tartalmát vagy a hívás adatait nem küldjük el. <a href="https://policies.google.com/technologies/partner-sites?hl=hu">A Google adatkezelése</a></p>
-<div class="measurement-actions"><button type="button" id="centaur-measurement-reject">Nem kérem</button><button type="button" id="centaur-measurement-accept">Engedélyezem</button></div>
+<section id="centaur-measurement" class="measurement wrap" aria-labelledby="centaur-measurement-title" style="max-height:calc(100dvh - 2rem);overflow:auto" hidden>
+<h2 id="centaur-measurement-title">Mérési beállítások</h2>
+<p>A két mérés külön választható. A döntésedet itt bármikor módosíthatod. <a href="https://policies.google.com/technologies/partner-sites?hl=hu">A Google adatkezelése</a></p>
+<div style="display:grid;gap:.45rem;margin:0 0 .85rem;font-size:.875rem">
+<label><input type="checkbox" id="centaur-measurement-analytics"> <strong>Látogatottság (Google Analytics):</strong> oldalmegtekintések és forgalmi források a főoldalon, a fotózás kampányoldalán és a Kapcsolat oldalon.</label>
+<label><input type="checkbox" id="centaur-measurement-ads"> <strong>Hirdetésmérés (Google Ads):</strong> a kampányoldalról induló telefon- és e-mail-kattintások. Az üzenet vagy a hívás tartalmát nem mérjük.</label>
+</div>
+<div class="measurement-actions"><button type="button" id="centaur-measurement-reject">Mindkettőt elutasítom</button><button type="button" id="centaur-measurement-accept">Beállítások mentése</button></div>
 </section>
 <script>
 const hero=document.querySelector('.hero video');
 const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
 if(!motion.matches){hero.play().catch(()=>{});}
 motion.addEventListener('change',event=>{if(event.matches)hero.pause();});
-</script><script src="/centaur-ads-contact.js" defer></script></body></html>
+</script><script src="/centaur-ads-contact.js?v=ga4-20261219" defer></script></body></html>
