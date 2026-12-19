@@ -82,7 +82,7 @@ footer{color:var(--soft);padding:2.1rem 0;font-size:.875rem}.foot{display:flex;j
 <footer><div class="wrap foot"><span>© 2026 Centaur Photography</span><a href="https://centaur.hu/">Centaur főoldal</a><a href="https://centaur.hu/aszf.html">Általános szerződési feltételek</a><button type="button" class="measurement-link" id="centaur-measurement-settings" aria-controls="centaur-measurement" aria-expanded="false">Mérési beállítások</button></div></footer>
 <section id="centaur-measurement" class="measurement wrap" aria-labelledby="centaur-measurement-title" hidden>
 <h2 id="centaur-measurement-title">Hirdetésmérés</h2>
-<p>A hozzájárulásoddal a Google Ads méri, hogy a hirdetésből érkezve rákattintasz-e a telefon- vagy az e-mail-linkre. Ehhez mérési sütiket és a hirdetés kattintási azonosítóját használhatja. Az e-mailed tartalmát vagy a hívás adatait nem küldjük el. <a href="https://policies.google.com/technologies/partner-sites?hl=hu">A Google adatkezelése</a></p>
+<p>A hozzájárulásoddal a Google Ads méri, hogy a kampányoldalról indulva rákattintasz-e a telefon- vagy e-mail-linkre a kampányoldalon, a Centaur főoldalán vagy a Kapcsolat oldalon. Ehhez mérési sütiket és a hirdetés kattintási azonosítóját használhatja. Az e-mailed tartalmát vagy a hívás adatait nem küldjük el. <a href="https://policies.google.com/technologies/partner-sites?hl=hu">A Google adatkezelése</a></p>
 <div class="measurement-actions"><button type="button" id="centaur-measurement-reject">Nem kérem</button><button type="button" id="centaur-measurement-accept">Engedélyezem</button></div>
 </section>
 <script>
@@ -90,70 +90,4 @@ const hero=document.querySelector('.hero video');
 const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
 if(!motion.matches){hero.play().catch(()=>{});}
 motion.addEventListener('change',event=>{if(event.matches)hero.pause();});
-</script><script>
-(()=>{
-"use strict";
-const key="centaur_ads_measurement_v1",tag="AW-435208673",eventDestination="AW-435208673/vlpOCKmKpswdEOGDw88B";
-const banner=document.getElementById("centaur-measurement");
-const prefs=document.getElementById("centaur-measurement-settings");
-const reject=document.getElementById("centaur-measurement-reject");
-const accept=document.getElementById("centaur-measurement-accept");
-let choice=null, loaded=false, lastClick=-Infinity;
-try{choice=localStorage.getItem(key);}catch(_){}
-if(choice!=="granted"&&choice!=="denied")choice=null;
-const deny={ad_storage:"denied",analytics_storage:"denied",ad_user_data:"denied",ad_personalization:"denied"};
-const grant={...deny,ad_storage:"granted",ad_user_data:"granted"};
-function start(){
-  if(loaded)return;
-  loaded=true;
-  window.dataLayer=window.dataLayer||[];
-  window.gtag=window.gtag||function(){window.dataLayer.push(arguments);};
-  window.gtag("consent","default",deny);
-  window.gtag("consent","update",grant);
-  window.gtag("js",new Date());
-  window.gtag("config",tag,{allow_ad_personalization_signals:false,send_page_view:false,cookie_domain:"none",cookie_path:"/glamour-fotozas-budapest/"});
-  const script=document.createElement("script");
-  script.async=true;
-  script.src="https://www.googletagmanager.com/gtag/js?id="+tag;
-  document.head.appendChild(script);
-}
-function setChoice(next){
-  const wasGranted=choice==="granted";
-  choice=next;
-  let stored=false;
-  try{localStorage.setItem(key,next);stored=true;}catch(_){}
-  banner.hidden=true;
-  prefs.setAttribute("aria-expanded","false");
-  prefs.focus();
-  if(next==="granted"){start();return;}
-  if(wasGranted&&loaded){
-    window.gtag("consent","update",deny);
-    for(const entry of document.cookie.split(";")){
-      const name=entry.trim().split("=")[0];
-      if(/^_gcl_[A-Za-z0-9_]+$/.test(name))document.cookie=name+"=; Max-Age=0; Path=/glamour-fotozas-budapest/; Secure; SameSite=Lax";
-    }
-    if(stored)location.reload();
-  }
-}
-function toggle(){
-  banner.hidden=!banner.hidden;
-  prefs.setAttribute("aria-expanded",String(!banner.hidden));
-  if(!banner.hidden)reject.focus();
-}
-accept.addEventListener("click",()=>setChoice("granted"));
-reject.addEventListener("click",()=>setChoice("denied"));
-prefs.addEventListener("click",toggle);
-banner.hidden=choice!==null;
-prefs.setAttribute("aria-expanded",String(choice===null));
-if(choice==="granted")start();
-document.querySelectorAll('#idopont a[href^="mailto:"],#idopont a[href^="tel:"]').forEach(link=>{
-  link.addEventListener("click",event=>{
-    if(event.defaultPrevented||choice!=="granted"||!loaded)return;
-    const now=Date.now();
-    if(now-lastClick<1200)return;
-    lastClick=now;
-    window.gtag("event","conversion",{send_to:eventDestination,value:0,currency:"HUF"});
-  });
-});
-})();
-</script></body></html>
+</script><script src="/centaur-ads-contact.js" defer></script></body></html>

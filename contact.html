@@ -162,7 +162,17 @@
             h1 { font-size: 2rem; }
         }
     </style>
-</head>
+<style>
+#centaur-measurement[hidden],#centaur-measurement-settings[hidden]{display:none}
+#centaur-measurement{position:fixed;inset:auto 1rem 1rem;z-index:90;width:auto;max-width:38rem;margin:auto;padding:1rem 1.15rem;text-align:left;background:#171717;color:#f5f5f5;border:1px solid #676767;box-shadow:0 12px 40px #000b;font:400 .875rem/1.5 system-ui,sans-serif}
+#centaur-measurement h2{color:inherit;font:650 1.1rem/1.3 system-ui,sans-serif;margin:0}
+#centaur-measurement p{color:#ddd;margin:.5rem 0 .75rem}
+#centaur-measurement a{color:inherit;text-decoration:underline}
+#centaur-measurement .measurement-actions{display:flex;flex-wrap:wrap;gap:.7rem}
+#centaur-measurement button,#centaur-measurement-settings{font:inherit;color:inherit;background:transparent;cursor:pointer}
+#centaur-measurement button{flex:1 1 8rem;border:1px solid #999;min-height:44px}
+#centaur-measurement-settings{font-size:.875rem;text-decoration:underline;text-underline-offset:.2em;border:0;padding:0}
+#centaur-measurement button:focus-visible,#centaur-measurement-settings:focus-visible{outline:2px solid #f5f5f5;outline-offset:3px}</style></head>
 <body>
 
     <nav>
@@ -216,7 +226,7 @@
             <a href="https://pixel-girls.github.io/" target="_blank">Pixel-Girls</a>
         </div>
         <p style="color: #666; font-size: 0.8rem;">&copy; 2026 Centaur Photography. Minden jog fenntartva.</p>
-    </footer>
+    <button type="button" class="measurement-link" id="centaur-measurement-settings" hidden aria-controls="centaur-measurement" aria-expanded="false">Mérési beállítások</button></footer>
 
     <script>
         const hamburger = document.getElementById('hamburger');
@@ -234,5 +244,9 @@
             });
         });
     </script>
-</body>
+<section id="centaur-measurement" class="measurement" aria-labelledby="centaur-measurement-title" hidden>
+<h2 id="centaur-measurement-title">Hirdetésmérés</h2>
+<p>A hozzájárulásoddal a Google Ads méri, hogy a kampányoldalról indulva rákattintasz-e a telefon- vagy e-mail-linkre a kampányoldalon, a Centaur főoldalán vagy a Kapcsolat oldalon. Ehhez mérési sütiket és a hirdetés kattintási azonosítóját használhatja. Az e-mailed tartalmát vagy a hívás adatait nem küldjük el. <a href="https://policies.google.com/technologies/partner-sites?hl=hu">A Google adatkezelése</a></p>
+<div class="measurement-actions"><button type="button" id="centaur-measurement-reject">Nem kérem</button><button type="button" id="centaur-measurement-accept">Engedélyezem</button></div>
+</section><script src="/centaur-ads-contact.js" defer></script></body>
 </html>
