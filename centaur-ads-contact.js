@@ -9,6 +9,11 @@ const isLanding=path===LANDING||path===LANDING+"index.html";
 const isHome=path==="/"||path==="/index.html";
 const isContact=path==="/contact.html";
 if(!isLanding&&!isHome&&!isContact)return;
+// A direct Contact sitelink may be the first page of a Google Ads visit.
+const adsEntry=isLanding||(isContact&&["gclid","gbraid","wbraid"].some(key=>{
+  const value=new URLSearchParams(location.search).get(key);
+  return value!==null&&/^[A-Za-z0-9_-]{1,250}$/.test(value);
+}));
 const banner=document.getElementById("centaur-measurement");
 const prefs=document.getElementById("centaur-measurement-settings");
 const reject=document.getElementById("centaur-measurement-reject");
@@ -35,7 +40,7 @@ let choice=getChoice(), analytics=getAnalytics(), loaded=false, gaLoaded=false, 
 window["ga-disable-"+GA]=analytics!=="granted";
 const deny={ad_storage:"denied",analytics_storage:"denied",ad_user_data:"denied",ad_personalization:"denied"};
 const active=()=>{
-  if(isLanding)return true;
+  if(adsEntry)return true;
   try{return Number(sessionStorage.getItem(SESSION))>Date.now();}catch(_){return false;}
 };
 function gaLocation(ads){
@@ -71,7 +76,7 @@ function start(){
   if(!tagLoaded)gtag("js",new Date());
   if(ads&&!loaded){
     loaded=true;
-    if(isLanding)try{sessionStorage.setItem(SESSION,String(Date.now()+TTL));}catch(_){}
+    if(adsEntry)try{sessionStorage.setItem(SESSION,String(Date.now()+TTL));}catch(_){}
     gtag("config",TAG,{allow_ad_personalization_signals:false,send_page_view:false,cookie_domain:"none",cookie_path:"/",cookie_prefix:"_centaur_ads"});
   }
   if(ga&&!gaLoaded){
@@ -161,7 +166,7 @@ prefs.addEventListener("click",()=>{
 accept.addEventListener("click",()=>choose(adsBox.checked?"granted":"denied",analyticsBox.checked?"granted":"denied"));
 reject.addEventListener("click",()=>choose("denied","denied"));
 syncInputs();
-display(analytics===null||(isLanding&&choice===null));
+display(analytics===null||(adsEntry&&choice===null));
 start();
 window.addEventListener("storage",event=>{
   if(event.key!==KEY&&event.key!==GA_KEY&&event.key!==null)return;
