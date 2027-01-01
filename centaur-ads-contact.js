@@ -1,6 +1,6 @@
 (()=>{
 "use strict";
-const KEY="centaur_ads_measurement_v2", LEGACY="centaur_ads_measurement_v1", SESSION="centaur_ads_contact_journey";
+const KEY="centaur_ads_measurement_v3", LEGACY="centaur_ads_measurement_v2", SESSION="centaur_ads_contact_journey_v3";
 const GA_KEY="centaur_analytics_measurement_v1", GA="G-T3EGN6T044";
 const TAG="AW-435208673", EVENT=TAG+"/vlpOCKmKpswdEOGDw88B", TTL=30*60*1000;
 const LANDING="/glamour-fotozas-budapest/";
@@ -9,11 +9,12 @@ const isLanding=path===LANDING||path===LANDING+"index.html";
 const isHome=path==="/"||path==="/index.html";
 const isContact=path==="/contact.html";
 if(!isLanding&&!isHome&&!isContact)return;
-// A direct Contact sitelink may be the first page of a Google Ads visit.
-const adsEntry=isLanding||(isContact&&["gclid","gbraid","wbraid"].some(key=>{
+// A marked homepage or Contact sitelink can be the first ad landing page.
+const hasAdMarker=["gclid","gbraid","wbraid"].some(key=>{
   const value=new URLSearchParams(location.search).get(key);
   return value!==null&&/^[A-Za-z0-9_-]{1,250}$/.test(value);
-}));
+});
+const adsEntry=isLanding||((isHome||isContact)&&hasAdMarker);
 const banner=document.getElementById("centaur-measurement");
 const prefs=document.getElementById("centaur-measurement-settings");
 const reject=document.getElementById("centaur-measurement-reject");
@@ -32,7 +33,7 @@ const getChoice=()=>{
   try{
     const v=localStorage.getItem(KEY);
     if(v==="granted"||v==="denied")return v;
-    if(localStorage.getItem(LEGACY)==="denied")return "denied";
+    if(localStorage.getItem(LEGACY)==="denied"||localStorage.getItem("centaur_ads_measurement_v1")==="denied")return "denied";
   }catch(_){}
   return null;
 };
@@ -45,7 +46,7 @@ const active=()=>{
 };
 function gaLocation(ads){
   const u=new URL(isLanding?LANDING:isHome?"/":"/contact.html",location.origin);
-  if(isLanding&&ads){
+  if(ads){
     const params=new URLSearchParams(location.search);
     for(const k of ["gclid","gbraid","wbraid"]){
       const v=params.get(k);
